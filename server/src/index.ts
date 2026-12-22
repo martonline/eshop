@@ -3,8 +3,8 @@ import pg from "pg";
 
 const app = express();
 const pool = new pg.Pool({
-  host: "localhost",
-  port: 5433,
+  host: process.env.DB_HOST ?? "localhost",
+  port: Number(process.env.DB_PORT ?? 5433),
   user: "eshop",
   password: process.env.POSTGRES_PASSWORD,
   database: "eshop",
