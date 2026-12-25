@@ -23,6 +23,7 @@ export const api = {
   removeItem: (id: number) => request(`/cart/${id}`, "DELETE"),
   orders: () => request<Order[]>("/orders"),
   checkout: () => request<Order>("/orders", "POST"),
+  pay: (id: number) => request<{ url: string }>(`/orders/${id}/pay`, "POST"),
 };
 
 export const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;

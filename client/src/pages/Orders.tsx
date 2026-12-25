@@ -15,7 +15,7 @@ export function Orders() {
       <h1>Orders</h1>
       <p>{error}</p>
       <ul>
-        {orders.map((o) => <li key={o.id}>#{o.id}: {money(o.total_cents)} ({o.status})</li>)}
+        {orders.map((o) => <li key={o.id}>#{o.id}: {money(o.total_cents)} ({o.status}) {o.status === "pending" && <button onClick={() => api.pay(o.id).then((r) => window.location.assign(r.url)).catch((e: Error) => setError(e.message))}>Pay</button>}</li>)}
       </ul>
     </>
   );
