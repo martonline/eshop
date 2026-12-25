@@ -27,5 +27,12 @@ services:
       db:
         condition: service_healthy
 
+  web:
+    build: ./client
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+
 volumes:
   pgdata:
